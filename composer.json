@@ -1,0 +1,69 @@
+{
+    "$schema": "https://getcomposer.org/schema.json",
+    "name": "hassan-razhei/entity-ai",
+    "description": "Framework-agnostic Laravel AI infrastructure SDK: agents, RAG, streaming, failover, cost, audit and conversations via injectable contracts.",
+    "keywords": ["laravel", "ai", "rag", "sse", "agents", "sdk"],
+    "type": "library",
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "Hassan-Razhei",
+            "email": "hasaanmohammed019@gmail.com"
+        }
+    ],
+    "require": {
+        "php": "^8.3",
+        "ext-json": "*",
+        "illuminate/contracts": "^12.0|^13.0",
+        "illuminate/database": "^12.0|^13.0",
+        "illuminate/http": "^12.0|^13.0",
+        "illuminate/support": "^12.0|^13.0",
+        "laravel/ai": "^1.4",
+        "symfony/http-foundation": "^7.0|^8.0"
+    },
+    "require-dev": {
+        "mockery/mockery": "^1.6",
+        "orchestra/testbench": "^10.6",
+        "pestphp/pest": "^3.8",
+        "pestphp/pest-plugin-laravel": "^3.2"
+    },
+    "suggest": {
+        "ext-pdo_pgsql": "Required for the default pgvector RAG store and its migrations.",
+        "phpoffice/phpword": "Required only if you enable DOCX ingestion in DocumentImportExtractor.",
+        "ext-pdo_sqlite": "Required to run the package test suite with its in-memory SQLite fallback."
+    },
+    "autoload": {
+        "psr-4": {
+            "EntityAi\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "EntityAi\\Tests\\": "tests/"
+        }
+    },
+    "scripts": {
+        "test": "vendor/bin/pest",
+        "test:unit": "vendor/bin/pest tests/Unit",
+        "test:feature": "vendor/bin/pest tests/Feature"
+    },
+    "config": {
+        "allow-plugins": {
+            "pestphp/pest-plugin": true,
+            "composer/package-versions-deprecated": true
+        },
+        "sort-packages": true
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "EntityAi\\EntityAiServiceProvider"
+            ],
+            "aliases": {
+                "EntityAi": "EntityAi\\Facades\\EntityAi"
+            }
+        }
+    },
+    "minimum-stability": "dev",
+    "prefer-stable": true
+}
